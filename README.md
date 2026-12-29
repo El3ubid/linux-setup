@@ -4,7 +4,7 @@ Apps I use in place of the Linux defaults, and the settings I change after insta
 
 ## Alternative first: a friendlier distro
 
-If you would rather start with a familiar desktop, pick a beginner-friendly KDE or GNOME distro instead — browse [Distrowatch](https://distrowatch.com/) or watch a few install videos, then follow that distro's own guide. The setup below is for my CachyOS path; it uses a different setup than a KDE/GNOME install.
+If you would rather start with a familiar desktop, pick a beginner-friendly KDE or GNOME distro instead — browse [DistroWatch's Page Hit Ranking](https://distrowatch.com/dwres.php?resource=popularity) or watch a few install videos, then follow that distro's own guide. The setup below is for my CachyOS path; it uses a different setup than a KDE/GNOME install.
 
 ## Install CachyOS first
 
