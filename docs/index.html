@@ -748,6 +748,7 @@
           <p>Start with the friendlier option, or follow my CachyOS path below.</p>
           <ul class="steps">
             <li><strong>Alternative first</strong> — pick a beginner-friendly KDE or GNOME distro on <a href="https://distrowatch.com/dwres.php?resource=popularity" target="_blank" rel="noopener noreferrer">DistroWatch's Page Hit Ranking</a> or from install videos, then follow that distro's own guide. That setup is different from mine.</li>
+            <li><strong>Other picks</strong> — <a href="https://fedoraproject.org/workstation/" target="_blank" rel="noopener noreferrer">Fedora Workstation</a> (my second recommendation), <a href="https://bazzite.gg/" target="_blank" rel="noopener noreferrer">Bazzite</a> if you want an immutable one, <a href="https://linuxmint.com/" target="_blank" rel="noopener noreferrer">Linux Mint</a> and <a href="https://zorin.com/os/" target="_blank" rel="noopener noreferrer">Zorin OS</a> as the beginner-friendly pair, and <a href="https://nixos.org/" target="_blank" rel="noopener noreferrer">NixOS</a> if you want a challenge :)</li>
             <li><strong>Make the USB</strong> — use <a href="https://rufus.ie/en/" target="_blank" rel="noopener noreferrer">Rufus</a>, <a href="https://etcher.io/" target="_blank" rel="noopener noreferrer">Balena Etcher</a> or <a href="https://www.ventoy.net/en/index.html" target="_blank" rel="noopener noreferrer">Ventoy</a>, following the guide on the tool's website if you are new to it.</li>
             <li><strong>Install bare</strong> — boot the live USB, install with <strong>no desktop environment</strong> on a <strong>separate SSD</strong>, not the same SSD or partition as Windows, so Windows stays untouched.</li>
           </ul>
@@ -755,11 +756,11 @@
 
         <div class="panel">
           <h3>First boot: TTY</h3>
-          <p>No desktop yet, so everything happens in the terminal first.</p>
+          <p>No desktop yet, so everything happens in the terminal first. In the Caelestia TUI: press any key past the splash, <strong>Space</strong> toggles components, <strong>d</strong> sets a default app, then Actions → <strong>Review</strong> → <strong>Install</strong>. Keep the defaults (paru, Hyprland, fish, foot, micro, Firefox, Thunar) unless you have a reason to change them — or run <span class="inline-code">caelestia install --noconfirm</span> to take every default. In Review, keep <strong>Back up files that will be overwritten</strong> and <strong>Upgrade system packages</strong> ticked, and only tick the overwrite conflicts you actually want replaced.</p>
           <ul class="steps">
             <li><strong>Install paru first</strong> — follow the official <a href="https://github.com/Morganamilo/paru" target="_blank" rel="noopener noreferrer">paru guide</a>. Later AUR installs depend on it.</li>
-            <li><strong>Install Caelestia</strong> — follow the official <a href="https://github.com/caelestia-dots/caelestia" target="_blank" rel="noopener noreferrer">Caelestia guide</a> for the dots and shell.</li>
-            <li><strong>Replace the fork</strong> — right after, exclude CachyOS's <span class="inline-code">noctalia-qs</span> fork and install <span class="inline-code">quickshell-git</span> with paru first, because the fork provides <span class="inline-code">quickshell-git</span> and pacman would otherwise satisfy Caelestia's dependency with the wrong package.</li>
+            <li><strong>Exclude the fork first</strong> — CachyOS's <span class="inline-code">noctalia-qs</span> <em>provides</em> <span class="inline-code">quickshell-git</span>, so pacman would satisfy Caelestia's dependency with the wrong package. Remove it (<span class="inline-code">sudo pacman -Rdd noctalia-qs</span>) or add it to <span class="inline-code">IgnorePkg</span>, then <span class="inline-code">paru -S quickshell-git</span>.</li>
+            <li><strong>Install the CLI, then let it install everything</strong> — <span class="inline-code">paru -S caelestia-cli</span>, then <span class="inline-code">caelestia install</span>. The installer pulls in <span class="inline-code">caelestia-shell</span> itself — there is no separate shell command.</li>
           </ul>
         </div>
       </div>
@@ -890,7 +891,7 @@
             <li><strong>Caelestia files</strong> — never edit managed files inside <span class="inline-code">~/.config/hypr/</span>; put personal changes in <span class="inline-code">~/.config/caelestia/hypr-user.lua</span> or <span class="inline-code">hypr-vars.lua</span>, or updates will conflict.</li>
             <li><strong>Topgrade</strong> — in <span class="inline-code">~/.config/topgrade.toml</span>, add <span class="inline-code">disable = ["gearlever"]</span> under <span class="inline-code">[misc]</span> if Gear Lever's GitHub checks hit rate limits.</li>
             <li><strong>ProtonPlus token</strong> — give ProtonPlus your GitHub token in its settings (<span class="inline-code">github-api-key</span>) so runner updates stop failing on API limits.</li>
-            <li><strong>Overall settings</strong> — use Caelestia's Nexus and HyprMod for the rest of the system settings instead of editing managed configs by hand.</li>
+            <li><strong>Overall settings</strong> — use Caelestia's Nexus and <a href="https://github.com/bluemancz/hyprmod" target="_blank" rel="noopener noreferrer">HyprMod</a> for the rest of the system settings instead of editing managed configs by hand.</li>
           </ul>
         </div>
       </div>
@@ -910,7 +911,7 @@
         <div class="code-bar">
           <span class="code-title">Terminal</span>
         </div>
-<pre><code><span class="tok-cmd">sudo pacman</span> <span class="tok-arg">-S --needed</span> <span class="tok-id">git github-cli rustup bun superfile</span>
+<pre><code><span class="tok-cmd">sudo pacman</span> <span class="tok-arg">-S --needed</span> <span class="tok-id">git github-cli rustup bun yazi</span>
 <span class="tok-cmd">paru</span> <span class="tok-arg">-S --needed</span> <span class="tok-id">opencode-bin</span></code></pre>
       </div>
 
@@ -936,8 +937,8 @@
           <p>AI coding agent that runs in the terminal.</p>
         </div>
         <div class="tool">
-          <a href="https://github.com/yorukot/superfile" target="_blank" rel="noopener noreferrer">superfile</a>
-          <p>File manager for the terminal.</p>
+          <a href="https://github.com/sxyazi/yazi" target="_blank" rel="noopener noreferrer">Yazi</a>
+          <p>Blazing fast terminal file manager written in Rust.</p>
         </div>
       </div>
     </div>
@@ -948,6 +949,7 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p>This is a personal CachyOS setup. FXCalc is my own app. Caelestia's managed files stay untouched — overrides go in hypr-user.lua / hypr-vars.lua.</p>
+    <p>Credits: <a href="https://github.com/caelestia-dots/caelestia" target="_blank" rel="noopener noreferrer">Caelestia</a> (dots, shell and CLI) and <a href="https://cachyos.org/" target="_blank" rel="noopener noreferrer">CachyOS</a> (kernel and settings).</p>
     <p>Released under the MIT License.</p>
   </div>
 </footer>
