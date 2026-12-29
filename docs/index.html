@@ -901,11 +901,11 @@
 
         <div class="panel">
           <h3>First boot: TTY</h3>
-          <p>No desktop yet, so everything happens in the terminal first. In the Caelestia TUI: press any key past the splash, <strong>Space</strong> toggles components, <strong>d</strong> sets a default app, then Actions → <strong>Review</strong> → <strong>Install</strong>. Keep the defaults (paru, Hyprland, fish, foot, micro, Firefox, Thunar) unless you have a reason to change them — or run <span class="inline-code">caelestia install --noconfirm</span> to take every default. In Review, keep <strong>Back up files that will be overwritten</strong> and <strong>Upgrade system packages</strong> ticked, and only tick the overwrite conflicts you actually want replaced.</p>
+          <p>No desktop yet, so everything happens in the terminal first. Two commands and you're done: <span class="inline-code">paru -S caelestia-cli</span>, then <span class="inline-code">caelestia install --noconfirm</span> — the <strong>--noconfirm</strong> flag just takes the defaults for every prompt, so there are no menus to learn.</p>
           <ul class="steps">
             <li><strong>Install paru first</strong> — follow the official <a href="https://github.com/Morganamilo/paru" target="_blank" rel="noopener noreferrer">paru guide</a>. Later AUR installs depend on it.</li>
             <li><strong>Exclude the fork first</strong> — CachyOS's <span class="inline-code">noctalia-qs</span> <em>provides</em> <span class="inline-code">quickshell-git</span>, so pacman would satisfy Caelestia's dependency with the wrong package. Remove it (<span class="inline-code">sudo pacman -Rdd noctalia-qs</span>) or add it to <span class="inline-code">IgnorePkg</span>, then <span class="inline-code">paru -S quickshell-git</span>.</li>
-            <li><strong>Install the CLI, then let it install everything</strong> — <span class="inline-code">paru -S caelestia-cli</span>, then <span class="inline-code">caelestia install</span>. The installer pulls in <span class="inline-code">caelestia-shell</span> itself — there is no separate shell command.</li>
+            <li><strong>Install everything in one go</strong> — <span class="inline-code">paru -S caelestia-cli</span>, then <span class="inline-code">caelestia install --noconfirm</span>. It pulls in <span class="inline-code">caelestia-shell</span> itself — no separate shell command. Reboot when it finishes.</li>
           </ul>
         </div>
       </div>

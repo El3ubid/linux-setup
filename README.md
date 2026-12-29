@@ -31,28 +31,16 @@ On Arch, the official path is two commands — no website-hunting needed:
 
 ```bash
 paru -S caelestia-cli
-caelestia install
+caelestia install --noconfirm
 ```
 
-First, handle the dependency trap: CachyOS ships `noctalia-qs`, whose package **provides** `quickshell` and `quickshell-git` — so if it's installed, pacman happily satisfies Caelestia's `quickshell-git` dependency with the Noctalia fork and you get the wrong Quickshell without any warning. Exclude it first (remove it, or add it to `IgnorePkg` in `/etc/pacman.conf`), then install the real git version:
+`--noconfirm` just takes the defaults for every prompt — nothing to figure out, no menus to learn. If the fork below already installed `noctalia-qs`, remove it first so the real `quickshell-git` gets installed instead:
 
 ```bash
-# if the fork is already installed:
-sudo pacman -Rdd noctalia-qs   # -dd: skip dependency checks, only the fork goes
-paru -S quickshell-git
+sudo pacman -Rdd noctalia-qs   # only if the fork is already installed
 ```
 
-Then run the installer — it opens a full-screen TUI with three panes (Groups | Items | Actions) plus a splash screen. What to press, so nobody gets lost:
-
-- **Splash / greeting:** press any key to begin (`q` quits).
-- **Configure (Groups pane, `1`):** pick a group with Up/Down, then Enter or Right to open its Items. In Items (`2`): Space toggles a component, `d` sets the default app for that group (e.g. browser, file manager), Left/Right or `1`–`3` switches pane.
-- **Keep the defaults unless you have a reason to change them:** AUR helper `paru`, Compositor `hypr` (Hyprland), Shell `fish`, Terminal `foot`, Theming defaults, System monitor `btop`, Editor `micro`, Browser `firefox`, File manager `thunar`, System defaults (`auth`/`network`/`bluetooth`/`pipewire`/`clipboard`/`tools`). Leave Chat and Apps empty unless you want them.
-- **Review (Actions pane, `3`):** choose **Review** and read the changes list carefully. This is where you decide: untick packages you don't want removed, tick the overwrite conflicts you want replaced (unticked files are written as `.new` instead), and leave **Back up files that will be overwritten** and **Upgrade system packages** ticked. If a backup already exists you'll be asked to confirm overwriting it — Enter confirms.
-- **Install:** in the Review screen's Actions (`3`), choose **Install** and press Enter.
-
-Want it fully automatic instead? `caelestia install --noconfirm` uses those same defaults for every prompt. And if it asks during package installs, confirm with your AUR helper as normal.
-
-The installer pulls the shell in for you — `caelestia-shell` is installed as part of the dots manifest, so there's no separate shell command to run. When it finishes, reboot when prompted.
+The installer pulls in `caelestia-shell` itself — there's no separate shell command. When it finishes, reboot when prompted.
 
 ## Install the apps
 
