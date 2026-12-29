@@ -359,14 +359,15 @@
   section { padding: clamp(48px, 7vw, 80px) 0; scroll-margin-top: 76px; }
 
   /* Scroll reveal: horizontal clip-wipe + stepped settle.
-     Only on when JS runs, so content never stays hidden. */
-  .js .section-head,
-  .js .code-card,
-  .js .table-card,
-  .js .hint,
-  .js .panel,
-  .js .tool,
-  .js tbody tr {
+     Opt-in only: JS adds .revealing, so content is visible by default
+     and can never stay hidden if the observer never fires. */
+  .js .revealing .section-head,
+  .js .revealing .code-card,
+  .js .revealing .table-card,
+  .js .revealing .hint,
+  .js .revealing .panel,
+  .js .revealing .tool,
+  .js .revealing tbody tr {
     opacity: 0;
     clip-path: inset(0 100% 0 0);
     transform: translateX(-10px);
@@ -376,26 +377,26 @@
       transform .45s steps(5, end);
     transition-delay: var(--d, 0ms);
   }
-  .js .section-head.is-in,
-  .js .code-card.is-in,
-  .js .table-card.is-in,
-  .js .hint.is-in,
-  .js .panel.is-in,
-  .js .tool.is-in,
-  .js tbody tr.is-in {
+  .js .revealing .section-head.is-in,
+  .js .revealing .code-card.is-in,
+  .js .revealing .table-card.is-in,
+  .js .revealing .hint.is-in,
+  .js .revealing .panel.is-in,
+  .js .revealing .tool.is-in,
+  .js .revealing tbody tr.is-in {
     opacity: 1;
     clip-path: inset(0 0 0 0);
     transform: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .js .section-head,
-    .js .code-card,
-    .js .table-card,
-    .js .hint,
-    .js .panel,
-    .js .tool,
-    .js tbody tr { opacity: 1; transform: none; clip-path: none; }
+    .js .revealing .section-head,
+    .js .revealing .code-card,
+    .js .revealing .table-card,
+    .js .revealing .hint,
+    .js .revealing .panel,
+    .js .revealing .tool,
+    .js .revealing tbody tr { opacity: 1; transform: none; clip-path: none; }
   }
   section + section { border-top: 1px solid var(--line); }
 
@@ -1110,12 +1111,21 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  // ---------- Scroll reveal ----------
+  // ---------- Scroll reveal (opt-in: content visible unless this runs) ----------
   var revealItems = document.querySelectorAll(
     ".section-head, .code-card, .table-card, .hint, .panel, .tool, tbody tr"
   );
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if ("IntersectionObserver" in window) {
+  function revealAll() {
+    root.classList.remove("revealing");
+    Array.prototype.forEach.call(revealItems, function (el) {
+      el.classList.add("is-in");
+    });
+  }
+
+  if (!reducedMotion && "IntersectionObserver" in window) {
+    root.classList.add("revealing");
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
@@ -1132,22 +1142,11 @@
       }
       observer.observe(el);
     });
-  } else {
-    Array.prototype.forEach.call(revealItems, function (el) {
-      el.classList.add("is-in");
-    });
-  }
 
-  // Safety: if the observer never fires, reveal anything already on screen.
-  setTimeout(function () {
-    Array.prototype.forEach.call(revealItems, function (el) {
-      if (el.classList.contains("is-in")) return;
-      var rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) {
-        el.classList.add("is-in");
-      }
-    });
-  }, 1800);
+    // Hard safety: never leave content hidden. Force-show everything
+    // still unseen after 2.5s, whatever the observer did.
+    setTimeout(revealAll, 2500);
+  }
 
   // ---------- Scroll progress bar + hero spotlight ----------
   var progressBar = document.getElementById("scrollProgress");
