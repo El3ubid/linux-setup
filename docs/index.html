@@ -719,15 +719,56 @@
     .site-nav a { padding: 7px 8px; font-size: 12px; }
   }
   @media (max-width: 760px) {
-    .wrap { padding: 0 18px; }
+    .wrap { padding: 0 16px; }
     .site-nav .nav-link { display: none; }
-    .grid-2 { grid-template-columns: minmax(0, 1fr); }
+    .grid-2 { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+
+    /* Header: keep brand + theme toggle only, bigger tap targets */
+    .header-inner { min-height: 54px; gap: 12px; }
+    .brand { font-size: 13.5px; gap: 8px; }
+    .brand-mark { width: 24px; height: 24px; }
+    .brand-mark svg { width: 13px; height: 13px; }
+    .icon-btn { width: 42px; height: 42px; margin-left: 4px; }
+
+    /* Hero: calmer on phones — smaller type, tighter padding, no side bar dominance */
+    .hero { border-left-width: 5px; background-size: 28px 28px; }
+    .hero-inner { padding-top: 34px; padding-bottom: 30px; }
+    h1 { font-size: clamp(1.7rem, 9.5vw, 2.4rem); max-width: 100%; margin-bottom: 12px; }
+    .lede { font-size: 1rem; line-height: 1.55; }
+    .eyebrow { font-size: 11px; padding: 5px 10px; margin-bottom: 16px; }
+    .hero-actions { flex-direction: column; align-items: stretch; gap: 10px; margin-top: 22px; }
+    .hero-actions .btn { flex: none; width: 100%; min-height: 48px; font-size: 13.5px; }
+    .hero-meta { gap: 6px 14px; margin-top: 20px; font-size: 11px; }
+
+    /* Sections: tighter rhythm on phones */
+    section { padding: 36px 0; scroll-margin-top: 64px; }
+    .section-head { margin-bottom: 20px; padding-left: 12px; border-left-width: 4px; }
+    h2 { font-size: clamp(1.3rem, 6vw, 1.7rem); }
+    .section-head p { font-size: 14.5px; }
+    .panel { padding: 18px 16px; }
+    .panel h3 { font-size: 15px; }
+    .steps li { padding-left: 40px; font-size: 14px; }
+    .steps li::before { min-width: 27px; height: 25px; font-size: 11px; }
+    .steps li:not(:last-child)::after { left: 13px; }
+    .hint { padding: 12px 14px; font-size: 13.5px; }
+
+    /* Code: wrap everywhere, smaller type, comfortable tap area for Copy */
+    pre {
+      font-size: 12px;
+      line-height: 1.7;
+      padding: 14px 14px 18px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .code-bar { padding: 8px 10px 8px 14px; }
+    .code-title { font-size: 11px; }
+    .copy-btn { min-height: 38px; padding: 0 14px; font-size: 12px; }
 
     /* Tables become stacked cards. */
     thead { display: none; }
     table, tbody, tr, td { display: block; width: 100%; }
     tbody tr {
-      padding: 16px 18px;
+      padding: 14px 16px;
       border-bottom: 1px solid var(--line);
     }
     tbody tr:last-child { border-bottom: 0; }
@@ -751,14 +792,26 @@
     td.default-app { white-space: normal; }
     td.replace { font-size: 16px; }
     td.why { min-width: 0; }
-    .hero-actions .btn { flex: 1 1 190px; }
-    pre {
-      font-size: 12.5px;
-      padding: 16px 16px 20px;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-    }
-    .code-title { font-size: 11.5px; }
+
+    /* Tool cards: full-width tap targets */
+    .tool-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 20px; }
+    .tool { padding: 14px 16px; }
+    .tool a { display: inline-block; padding: 2px 0; }
+
+    /* Footer stacks cleanly */
+    .footer-inner { flex-direction: column; align-items: flex-start; gap: 10px; padding: 24px 0 32px; }
+    .footer-inner p { max-width: 100%; }
+  }
+
+  /* Very small phones: trim further so nothing feels cramped */
+  @media (max-width: 420px) {
+    .wrap { padding: 0 14px; }
+    h1 { font-size: clamp(1.55rem, 10vw, 2rem); }
+    .lede { font-size: 0.95rem; }
+    pre { font-size: 11.5px; padding: 12px 12px 16px; }
+    .steps li { padding-left: 36px; }
+    .panel { padding: 16px 14px; }
+    tbody tr { padding: 12px 14px; }
   }
 </style>
 </head>
