@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfect Linux Setup — a one-page guide</title>
+<meta name="description" content="The apps I use in place of the Linux defaults, and the settings I change after installing them.">
+<meta name="theme-color" content="#0c0f08">
+<link rel="canonical" href="https://el3ubid.github.io/linux-setup/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Perfect Linux Setup">
+<meta property="og:description" content="The apps I use in place of the Linux defaults, and the settings I change after installing them.">
+<meta property="og:url" content="https://el3ubid.github.io/linux-setup/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Perfect Linux Setup">
+<meta name="twitter:description" content="The apps I use in place of the Linux defaults, and the settings I change after installing them.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>
+  // Apply the saved theme before paint to avoid a flash.
+  (function () {
+    document.documentElement.classList.add("js");
+    try {
+      var saved = localStorage.getItem("pls-theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.dataset.theme = saved;
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --bg: #f3efe4;
+    --bg-soft: #fffdf4;
+    --bg-sunken: #e7dfc8;
+    --text: #141a0e;
+    --text-soft: #45503a;
+    --text-faint: #74805e;
+    --line: #c9c2a8;
+    --line-strong: #141a0e;
+    --accent: #4d7c0f;
+    --accent-hover: #3c610b;
+    --accent-soft: rgba(101, 163, 13, 0.16);
+    --on-accent: #ffffff;
+    --code-bg: #101408;
+    --code-text: #e6efd2;
+    --code-dim: #8a9873;
+    --ok: #4d7c0f;
+    --shadow: 5px 5px 0 rgba(20, 26, 14, 0.85);
+    --radius: 3px;
+    --wide: 920px;
+    --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, "Courier New", monospace;
+  }
+
+  html[data-theme="dark"] {
+    --bg: #0c0f08;
+    --bg-soft: #12160d;
+    --bg-sunken: #171d10;
+    --text: #e9f0d8;
+    --text-soft: #b7c29f;
+    --text-faint: #87936d;
+    --line: #2a331e;
+    --line-strong: #4d5c33;
+    --accent: #a3e635;
+    --accent-hover: #bef264;
+    --accent-soft: rgba(163, 230, 53, 0.14);
+    --on-accent: #0c0f08;
+    --code-bg: #070905;
+    --code-text: #e2efc4;
+    --code-dim: #7d8c63;
+    --ok: #a3e635;
+    --shadow: 5px 5px 0 rgba(163, 230, 53, 0.30);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a { color: var(--accent); text-underline-offset: 2px; }
+  a:hover { color: var(--accent-hover); }
+
+  .wrap { width: 100%; max-width: var(--wide); margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--bg);
+    border-bottom: 2px solid var(--line-strong);
+    transition: box-shadow .25s ease, background .25s ease;
+  }
+  .site-header.is-scrolled { box-shadow: 0 4px 0 rgba(20, 26, 14, 0.18); }
+  html[data-theme="dark"] .site-header.is-scrolled { box-shadow: 0 4px 0 rgba(163, 230, 53, 0.25); }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 58px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+    letter-spacing: -0.01em;
+  }
+  .brand:hover { color: var(--text); }
+  .brand-mark {
+    width: 27px;
+    height: 27px;
+    border-radius: 2px;
+    display: grid;
+    place-items: center;
+    background: #101408;
+    color: #a3e635;
+    flex: 0 0 auto;
+  }
+  .brand-mark svg { width: 15px; height: 15px; display: block; }
+
+  .site-nav {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .site-nav a {
+    color: var(--text-soft);
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 7px 10px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .site-nav a:hover { color: var(--text); background: var(--accent-soft); }
+
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-soft);
+    color: var(--text-soft);
+    border-radius: 2px;
+    cursor: pointer;
+    flex: 0 0 auto;
+    margin-left: 8px;
+    transition: color .15s, border-color .15s, background .15s;
+  }
+  .icon-btn:hover { color: var(--accent); border-color: var(--accent); }
+  .icon-btn:focus-visible,
+  a:focus-visible,
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .icon-btn svg { width: 18px; height: 18px; display: block; transition: transform .35s cubic-bezier(.2, .7, .3, 1); }
+  .icon-btn.is-spinning svg { animation: spin .45s ease-in-out; }
+  @keyframes spin {
+    from { transform: rotate(0) scale(.8); }
+    to { transform: rotate(360deg) scale(1); }
+  }
+
+  /* Show the icon of the theme you would switch to. */
+  .icon-btn svg.theme-sun { display: none; }
+  html[data-theme="dark"] .icon-btn svg.theme-sun { display: block; }
+  html[data-theme="dark"] .icon-btn svg.theme-moon { display: none; }
+
+  /* ---------- Hero: blueprint grid, no gradients ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 2px solid var(--line-strong);
+    border-left: 8px solid var(--accent);
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+  .hero > .wrap { position: relative; }
+  .hero-inner { padding-top: clamp(48px, 9vw, 84px); padding-bottom: clamp(44px, 8vw, 76px); }
+
+  /* Hero entrance */
+  .js .hero-inner > * { animation: rise .7s cubic-bezier(.2, .7, .3, 1) both; }
+  .js .hero-inner > :nth-child(1) { animation-delay: .05s; }
+  .js .hero-inner > :nth-child(2) { animation-delay: .13s; }
+  .js .hero-inner > :nth-child(3) { animation-delay: .21s; }
+  .js .hero-inner > :nth-child(4) { animation-delay: .29s; }
+  .js .hero-inner > :nth-child(5) { animation-delay: .37s; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .eyebrow .dot { animation: blink 1.4s steps(1) infinite; }
+  @keyframes blink {
+    0%, 60% { opacity: 1; }
+    61%, 100% { opacity: 0.15; }
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--text);
+    border: 1px solid var(--text);
+    padding: 6px 12px;
+    border-radius: 2px;
+    margin-bottom: 22px;
+  }
+  .dot {
+    width: 7px; height: 7px; border-radius: 0;
+    background: var(--accent);
+  }
+  h1 {
+    margin: 0 0 18px;
+    font-family: var(--mono);
+    font-size: clamp(2rem, 6vw, 3.6rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+    text-transform: uppercase;
+    max-width: 18ch;
+  }
+  .lede {
+    margin: 0;
+    max-width: 60ch;
+    font-size: clamp(1rem, 1.6vw, 1.18rem);
+    color: var(--text-soft);
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 0 20px;
+    border-radius: 2px;
+    border: 2px solid var(--line-strong);
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s, transform .15s, box-shadow .15s;
+  }
+  .btn svg { width: 17px; height: 17px; flex: 0 0 auto; }
+  .btn-primary { background: var(--accent); border-color: var(--line-strong); color: var(--on-accent); box-shadow: 4px 4px 0 var(--line-strong); }
+  .btn-primary:hover { background: var(--accent-hover); color: var(--on-accent); transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--line-strong); }
+  .btn-ghost {
+    background: var(--bg-soft);
+    border-color: var(--line-strong);
+    color: var(--text);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 30px;
+    color: var(--text-soft);
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+  .hero-meta svg { width: 15px; height: 15px; opacity: .85; color: var(--accent); }
+
+  /* ---------- Sections ---------- */
+  section { padding: clamp(48px, 7vw, 80px) 0; scroll-margin-top: 76px; }
+
+  /* Scroll reveal. Only on when JS runs, so content never stays hidden. */
+  .js .section-head,
+  .js .code-card,
+  .js .table-card,
+  .js .hint,
+  .js .panel,
+  .js .tool,
+  .js tbody tr {
+    opacity: 0;
+    transform: translateX(-14px);
+    transition: opacity .55s cubic-bezier(.2, .7, .3, 1), transform .55s cubic-bezier(.2, .7, .3, 1);
+    transition-delay: var(--d, 0ms);
+  }
+  .js .section-head.is-in,
+  .js .code-card.is-in,
+  .js .table-card.is-in,
+  .js .hint.is-in,
+  .js .panel.is-in,
+  .js .tool.is-in,
+  .js tbody tr.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js .section-head,
+    .js .code-card,
+    .js .table-card,
+    .js .hint,
+    .js .panel,
+    .js .tool,
+    .js tbody tr { opacity: 1; transform: none; }
+  }
+  section + section { border-top: 1px solid var(--line); }
+
+  .section-head { margin-bottom: 30px; max-width: 66ch; border-left: 6px solid var(--accent); padding-left: 16px; }
+  .section-kicker {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--on-accent);
+    background: var(--accent);
+    padding: 3px 9px;
+    border-radius: 2px;
+    margin-bottom: 12px;
+  }
+  h2 {
+    margin: 0 0 10px;
+    font-family: var(--mono);
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  .section-head p { margin: 0; color: var(--text-soft); font-size: 15.5px; }
+
+  /* ---------- Code card ---------- */
+  .code-card {
+    border-radius: var(--radius);
+    border: 2px solid var(--line-strong);
+    background: var(--code-bg);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .code-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px 10px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .code-title {
+    color: var(--code-dim);
+    font: 700 12.5px/1 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .copy-btn {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 32px;
+    padding: 0 12px;
+    border-radius: 2px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.06);
+    color: #e6efd2;
+    font: 700 12.5px/1 var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s;
+    flex: 0 0 auto;
+  }
+  .copy-btn:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.45); }
+  .copy-btn svg { width: 14px; height: 14px; display: block; }
+  .copy-btn[data-copied="true"] { color: #a3e635; border-color: rgba(163, 230, 53, 0.6); }
+  .copy-btn[data-copied="true"] .copy-icon { display: none; }
+  .copy-btn .copy-check { display: none; }
+  .copy-btn[data-copied="true"] .copy-check { display: block; animation: pop .35s cubic-bezier(.2, .7, .3, 1); }
+  @keyframes pop {
+    0% { transform: scale(.5); opacity: 0; }
+    70% { transform: scale(1.15); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  pre {
+    margin: 0;
+    padding: 18px 20px 22px;
+    overflow-x: auto;
+    color: var(--code-text);
+    font: 400 13.5px/1.85 var(--mono);
+    tab-size: 2;
+  }
+  pre code { font: inherit; }
+  .tok-cmd { color: #a3e635; font-weight: 700; }
+  .tok-arg { color: #d8e4bd; }
+  .tok-id { color: #fde68a; }
+  .tok-comment { color: var(--code-dim); font-style: italic; }
+
+  .hint {
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--accent);
+    background: var(--bg-soft);
+    color: var(--text-soft);
+    font-size: 14.5px;
+  }
+  .hint svg { width: 17px; height: 17px; margin-top: 2px; flex: 0 0 auto; color: var(--accent); }
+  .hint p { margin: 0; }
+  .hint code, .inline-code {
+    font: 600 0.9em/1.4 var(--mono);
+    background: var(--bg-sunken);
+    border: 1px solid var(--line-strong);
+    padding: 1px 5px;
+    border-radius: 2px;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  /* ---------- Tables ---------- */
+  .table-card {
+    border: 2px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--bg-soft);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  thead th {
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--text);
+    padding: 13px 20px;
+    border-bottom: 2px solid var(--line-strong);
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    font-size: 14.8px;
+    color: var(--text-soft);
+  }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr:hover { background: var(--accent-soft); }
+  td.default-app { color: var(--text); font-family: var(--mono); font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+  td.replace { color: var(--text); }
+  td.replace a { font-weight: 700; text-decoration: none; }
+  td.replace a:hover { text-decoration: underline; }
+  td.why { min-width: 24ch; }
+  .alt, .tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--on-accent);
+    background: var(--accent);
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    padding: 1px 7px;
+    vertical-align: 1px;
+    margin-left: 2px;
+    white-space: nowrap;
+  }
+
+  /* ---------- Steps ---------- */
+  .grid-2 {
+    display: grid;
+    gap: 22px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .panel {
+    border: 2px solid var(--line-strong);
+    border-top: 6px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--bg-soft);
+    padding: clamp(20px, 3vw, 28px);
+    box-shadow: var(--shadow);
+  }
+  .panel h3 {
+    margin: 0 0 6px;
+    font-family: var(--mono);
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+  .panel > p { margin: 0 0 18px; color: var(--text-soft); font-size: 14.5px; }
+
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+  .steps li {
+    position: relative;
+    counter-increment: step;
+    padding: 0 0 20px 44px;
+    color: var(--text-soft);
+    font-size: 14.8px;
+  }
+  .steps li:last-child { padding-bottom: 0; }
+  .steps li::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: -1px;
+    min-width: 30px;
+    height: 28px;
+    padding: 0 4px;
+    border-radius: 2px;
+    display: grid;
+    place-items: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--on-accent);
+    background: var(--accent);
+    border: 1px solid var(--line-strong);
+  }
+  .steps li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: 32px;
+    bottom: 6px;
+    width: 2px;
+    background: var(--line);
+  }
+  .steps strong { color: var(--text); font-weight: 700; }
+  .kv {
+    display: block;
+    margin-top: 7px;
+    padding: 8px 11px;
+    border-radius: 2px;
+    background: var(--bg-sunken);
+    border: 1px solid var(--line-strong);
+    font: 600 12.5px/1.6 var(--mono);
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+
+  /* ---------- Tool grid ---------- */
+  .tool-grid {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    margin-top: 26px;
+  }
+  .tool {
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--bg-soft);
+    padding: 16px 17px;
+    transition: border-color .15s, transform .15s, box-shadow .15s;
+  }
+  .tool:hover { border-color: var(--accent); transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--line-strong); }
+  .tool a { font-family: var(--mono); font-weight: 800; text-decoration: none; font-size: 15px; }
+  .tool a:hover { text-decoration: underline; }
+  .tool p { margin: 5px 0 0; color: var(--text-soft); font-size: 13.8px; line-height: 1.5; }
+
+  /* ---------- Footer ---------- */
+  .site-footer { border-top: 2px solid var(--line-strong); background: var(--bg-sunken); }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 0 38px;
+    color: var(--text-soft);
+    font-size: 13.5px;
+  }
+  .footer-inner p { margin: 0; max-width: 62ch; }
+
+  @media (max-width: 900px) {
+    .site-nav a { padding: 7px 8px; font-size: 12px; }
+  }
+  @media (max-width: 760px) {
+    .wrap { padding: 0 18px; }
+    .site-nav .nav-link { display: none; }
+    .grid-2 { grid-template-columns: minmax(0, 1fr); }
+
+    /* Tables become stacked cards. */
+    thead { display: none; }
+    table, tbody, tr, td { display: block; width: 100%; }
+    tbody tr {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    tbody tr:last-child { border-bottom: 0; }
+    tbody td {
+      border: 0;
+      padding: 0;
+      font-size: 14.5px;
+    }
+    tbody td::before {
+      content: attr(data-label);
+      display: block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      margin-bottom: 1px;
+    }
+    tbody td + td { margin-top: 10px; }
+    td.default-app { white-space: normal; }
+    td.replace { font-size: 16px; }
+    td.why { min-width: 0; }
+    .hero-actions .btn { flex: 1 1 190px; }
+    pre {
+      font-size: 12.5px;
+      padding: 16px 16px 20px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .code-title { font-size: 11.5px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </span>
+      Perfect Linux Setup
+    </a>
+    <nav class="site-nav" aria-label="Page sections">
+      <a class="nav-link" href="#setup">Setup</a>
+      <a class="nav-link" href="#install">Install</a>
+      <a class="nav-link" href="#replacements">Replacements</a>
+      <a class="nav-link" href="#defaults">Defaults</a>
+      <a class="nav-link" href="#settings">Settings</a>
+      <a class="nav-link" href="#devtools">Dev tools</a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Switch theme">
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap hero-inner">
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>CachyOS · personal setup</span>
+      <h1>Perfect Linux Setup</h1>
+      <p class="lede">The apps I use in place of the Linux defaults, and the settings I change after installing them. Pick only what you need — you do not need all of it.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://cachyos.org/download/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M4 5.5v13"/><path d="M9 7h7M9 11h7"/></svg>
+          CachyOS download
+        </a>
+        <a class="btn btn-ghost" href="#install">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M9 8l3 3 3-3M12 11v6"/></svg>
+          Get the commands
+        </a>
+      </div>
+      <div class="hero-meta">
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3.5v5.2c0 5-3.4 8.4-8 9.3-4.6-.9-8-4.3-8-9.3V6.5z"/><path d="M9 12.2l2.1 2.1L15.5 10"/></svg>
+          Installed with pacman, paru, Flatpak
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          CachyOS; Arch works too
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8l7-5 7 5"/></svg>
+          Open source where possible
+        </span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Base system -->
+  <section id="setup">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">[00] Base system</span>
+        <h2>Install the base system</h2>
+        <p>My exact path: official CachyOS ISO on its own SSD with no desktop, then paru and Caelestia from TTY. The friendlier KDE/GNOME route uses a different setup.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Pick your path</h3>
+          <p>Start with the friendlier option, or follow my CachyOS path below.</p>
+          <ul class="steps">
+            <li><strong>Alternative first</strong> — pick a beginner-friendly KDE or GNOME distro on <a href="https://distrowatch.com/" target="_blank" rel="noopener noreferrer">Distrowatch</a> or from install videos, then follow that distro's own guide. That setup is different from mine.</li>
+            <li><strong>Make the USB</strong> — use <a href="https://rufus.ie/en/" target="_blank" rel="noopener noreferrer">Rufus</a>, <a href="https://etcher.io/" target="_blank" rel="noopener noreferrer">Balena Etcher</a> or <a href="https://www.ventoy.net/en/index.html" target="_blank" rel="noopener noreferrer">Ventoy</a>, following the guide on the tool's website if you are new to it.</li>
+            <li><strong>Install bare</strong> — boot the live USB, install with <strong>no desktop environment</strong> on a <strong>separate SSD</strong>, not the same SSD or partition as Windows, so Windows stays untouched.</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3>First boot: TTY</h3>
+          <p>No desktop yet, so everything happens in the terminal first.</p>
+          <ul class="steps">
+            <li><strong>Install paru first</strong> — follow the official <a href="https://github.com/Morganamilo/paru" target="_blank" rel="noopener noreferrer">paru guide</a>. Later AUR installs depend on it.</li>
+            <li><strong>Install Caelestia</strong> — follow the official <a href="https://github.com/caelestia-dots/caelestia" target="_blank" rel="noopener noreferrer">Caelestia guide</a> for the dots and shell.</li>
+            <li><strong>Replace the fork</strong> — right after, exclude CachyOS's <span class="inline-code">noctalia-qs</span> fork and install <span class="inline-code">quickshell-git</span> with paru first, because the fork provides <span class="inline-code">quickshell-git</span> and pacman would otherwise satisfy Caelestia's dependency with the wrong package.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Install -->
+  <section id="install">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">[01] Apps</span>
+        <h2>Install the apps</h2>
+        <p>Open a terminal and run the lines for the apps you want. The comments at the end are apps you install by hand from their official pages.</p>
+      </div>
+
+      <div class="code-card">
+        <div class="code-bar">
+          <span class="code-title">Terminal</span>
+          <button class="copy-btn" id="copyInstall" type="button" data-copied="false">
+            <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+            <svg class="copy-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5L19.5 6.5"/></svg>
+            <span id="copyInstallLabel">Copy</span>
+          </button>
+        </div>
+<pre id="installCommands"><code><span class="tok-comment"># Hyprland, foot and fish come with the desktop; CachyOS gaming apps pull in Steam/Lutris/Heroic.</span>
+<span class="tok-cmd">sudo pacman</span> <span class="tok-arg">-S --needed</span> <span class="tok-id">mpv protonplus</span>
+<span class="tok-cmd">paru</span> <span class="tok-arg">-S --needed</span> <span class="tok-id">topgrade</span>
+<span class="tok-cmd">flatpak install</span> <span class="tok-arg">flathub</span> <span class="tok-id">com.stremio.Stremio io.github._25Dark25.Tinycorder it.mijorus.gearlever org.upscayl.Upscayl</span>
+<span class="tok-comment"># Arke (file manager): use its signed-repo installer from https://github.com/Koimsurai/Arke</span>
+<span class="tok-comment"># Ardia (browser): download from https://ardia.dev</span>
+<span class="tok-comment"># FXCalc: download the AppImage from https://github.com/El3ubid/fxcalc</span>
+<span class="tok-comment"># Limusic, Concat, LosslessCut, Strata: install via Gear Lever from their official releases</span></code></pre>
+      </div>
+
+      <div class="hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg>
+        <p>Later, run <code class="inline-code">topgrade</code> to update pacman, AUR and Flatpak in one go. Every app below is optional — install only what you need.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Replacements -->
+  <section id="replacements">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">[02] Defaults</span>
+        <h2>Replace the defaults</h2>
+        <p>Every row pairs a Linux default with the app that does the job better, and why. Which defaults you replace depends on your choice — these are mine.</p>
+      </div>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr><th scope="col">Linux default</th><th scope="col">Replace with</th><th scope="col">Why</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="default-app" data-label="Linux default">Thunar</td>
+              <td class="replace" data-label="Replace with"><a href="https://github.com/Koimsurai/Arke" target="_blank" rel="noopener noreferrer">Arke</a></td>
+              <td class="why" data-label="Why">Rust and GPUI file explorer, made to open folders fast.</td>
+            </tr>
+            <tr>
+              <td class="default-app" data-label="Linux default">Firefox</td>
+              <td class="replace" data-label="Replace with"><a href="https://ardia.dev" target="_blank" rel="noopener noreferrer">Ardia</a></td>
+              <td class="why" data-label="Why">Sidebar tabs, split view and workspaces with no account.</td>
+            </tr>
+            <tr>
+              <td class="default-app" data-label="Linux default">Default calculator</td>
+              <td class="replace" data-label="Replace with"><a href="https://github.com/El3ubid/fxcalc" target="_blank" rel="noopener noreferrer">FXCalc</a></td>
+              <td class="why" data-label="Why">Offline calculator and currency converter, 165 currencies bundled. My project.</td>
+            </tr>
+            <tr>
+              <td class="default-app" data-label="Linux default">Default media player</td>
+              <td class="replace" data-label="Replace with"><a href="https://mpv.io" target="_blank" rel="noopener noreferrer">mpv</a></td>
+              <td class="why" data-label="Why">Small, keyboard-driven player with no GUI.</td>
+            </tr>
+            <tr>
+              <td class="default-app" data-label="Linux default">Default recorder</td>
+              <td class="replace" data-label="Replace with"><a href="https://github.com/25Dark25/Tinycorder" target="_blank" rel="noopener noreferrer">Tinycorder</a> / <a href="https://obsproject.com" target="_blank" rel="noopener noreferrer">OBS Studio</a></td>
+              <td class="why" data-label="Why">Lightweight recording, or full streaming controls.</td>
+            </tr>
+            <tr>
+              <td class="default-app" data-label="Linux default">AppImage handling</td>
+              <td class="replace" data-label="Replace with"><a href="https://flathub.org/apps/it.mijorus.gearlever" target="_blank" rel="noopener noreferrer">Gear Lever</a></td>
+              <td class="why" data-label="Why">Integrates AppImages into the app menu and keeps them updated.</td>
+            </tr>
+            <tr>
+              <td class="default-app" data-label="Linux default">System updates</td>
+              <td class="replace" data-label="Replace with"><a href="https://github.com/topgrade-rs/topgrade" target="_blank" rel="noopener noreferrer">Topgrade</a></td>
+              <td class="why" data-label="Why">One command for pacman, AUR, Flatpak and more.</td>
+            </tr>
+            <tr>
+              <td class="default-app" data-label="Linux default">Proton runners</td>
+              <td class="replace" data-label="Replace with"><a href="https://github.com/Vysp3r/ProtonPlus" target="_blank" rel="noopener noreferrer">ProtonPlus</a></td>
+              <td class="why" data-label="Why">Manages GE-Proton and DW-Proton runners for your launchers.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Defaults + Settings -->
+  <section id="defaults">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">[03] Make it default</span>
+        <h2>Make them your defaults</h2>
+        <p>Installing an app does not make it the Linux default. Set it by hand.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Set the default apps</h3>
+          <p>Set it with <code class="inline-code">xdg-mime default &lt;desktop-file&gt; &lt;mime/type&gt;</code> — for example Arke for folders and Ardia for web links. Restart the shell if it caches app entries.</p>
+          <ul class="steps">
+            <li><strong>Arke</strong> for folders.</li>
+            <li><strong>Ardia</strong> for web links.</li>
+            <li><strong>mpv</strong> for videos.</li>
+            <li>Which defaults you replace is your choice — these fit my setup.</li>
+          </ul>
+        </div>
+
+        <div class="panel" id="settings">
+          <h3>Settings to change</h3>
+          <p>Do these after installing the apps. You can turn any of them back on in the same place.</p>
+          <ul class="steps">
+            <li><strong>Caelestia files</strong> — never edit managed files inside <span class="inline-code">~/.config/hypr/</span>; put personal changes in <span class="inline-code">~/.config/caelestia/hypr-user.lua</span> or <span class="inline-code">hypr-vars.lua</span>, or updates will conflict.</li>
+            <li><strong>Topgrade</strong> — in <span class="inline-code">~/.config/topgrade.toml</span>, add <span class="inline-code">disable = ["gearlever"]</span> under <span class="inline-code">[misc]</span> if Gear Lever's GitHub checks hit rate limits.</li>
+            <li><strong>ProtonPlus token</strong> — give ProtonPlus your GitHub token in its settings (<span class="inline-code">github-api-key</span>) so runner updates stop failing on API limits.</li>
+            <li><strong>Overall settings</strong> — use Caelestia's Nexus and HyprMod for the rest of the system settings instead of editing managed configs by hand.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dev tools -->
+  <section id="devtools">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">[04] Optional</span>
+        <h2>Developer tools</h2>
+        <p>Same pattern, from the official repos and the AUR. Install only the tools you use.</p>
+      </div>
+
+      <div class="code-card">
+        <div class="code-bar">
+          <span class="code-title">Terminal</span>
+        </div>
+<pre><code><span class="tok-cmd">sudo pacman</span> <span class="tok-arg">-S --needed</span> <span class="tok-id">git github-cli rustup bun superfile</span>
+<span class="tok-cmd">paru</span> <span class="tok-arg">-S --needed</span> <span class="tok-id">opencode-bin</span></code></pre>
+      </div>
+
+      <div class="tool-grid">
+        <div class="tool">
+          <a href="https://git-scm.com" target="_blank" rel="noopener noreferrer">Git</a>
+          <p>Version control.</p>
+        </div>
+        <div class="tool">
+          <a href="https://cli.github.com" target="_blank" rel="noopener noreferrer">GitHub CLI</a>
+          <p>Issues, PRs and releases from the terminal.</p>
+        </div>
+        <div class="tool">
+          <a href="https://rustup.rs" target="_blank" rel="noopener noreferrer">Rustup</a>
+          <p>Rust toolchain manager.</p>
+        </div>
+        <div class="tool">
+          <a href="https://bun.sh" target="_blank" rel="noopener noreferrer">Bun</a>
+          <p>JavaScript runtime and package manager.</p>
+        </div>
+        <div class="tool">
+          <a href="https://opencode.ai" target="_blank" rel="noopener noreferrer">OpenCode</a>
+          <p>AI coding agent that runs in the terminal.</p>
+        </div>
+        <div class="tool">
+          <a href="https://github.com/yorukot/superfile" target="_blank" rel="noopener noreferrer">superfile</a>
+          <p>File manager for the terminal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>This is a personal CachyOS setup. FXCalc is my own app. Caelestia's managed files stay untouched — overrides go in hypr-user.lua / hypr-vars.lua.</p>
+    <p>Released under the MIT License.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var root = document.documentElement;
+  var toggle = document.getElementById("themeToggle");
+  var media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+  function currentTheme() {
+    return root.dataset.theme || (media && media.matches ? "dark" : "light");
+  }
+
+  function paintTheme() {
+    var theme = currentTheme();
+    root.dataset.theme = theme;
+    toggle.setAttribute("aria-label", "Switch to " + (theme === "dark" ? "light" : "dark") + " theme");
+  }
+
+  function saveTheme(theme) {
+    try { localStorage.setItem("pls-theme", theme); } catch (e) {}
+  }
+
+  toggle.addEventListener("click", function () {
+    var next = currentTheme() === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    saveTheme(next);
+    paintTheme();
+    toggle.classList.remove("is-spinning");
+    // Restart the icon animation on each click.
+    void toggle.offsetWidth;
+    toggle.classList.add("is-spinning");
+  });
+
+  toggle.addEventListener("animationend", function () {
+    toggle.classList.remove("is-spinning");
+  });
+
+  // Follow the system theme only while the user has not chosen one.
+  if (media) {
+    var onSystemChange = function () {
+      var saved = null;
+      try { saved = localStorage.getItem("pls-theme"); } catch (e) {}
+      if (saved !== "light" && saved !== "dark") {
+        root.dataset.theme = media.matches ? "dark" : "light";
+        paintTheme();
+      }
+    };
+    if (media.addEventListener) media.addEventListener("change", onSystemChange);
+    else if (media.addListener) media.addListener(onSystemChange);
+  }
+
+  paintTheme();
+
+  // ---------- Header shadow on scroll ----------
+  var header = document.querySelector(".site-header");
+  var lastScrolled = null;
+  function onScroll() {
+    var isScrolled = window.scrollY > 8;
+    if (isScrolled !== lastScrolled) {
+      header.classList.toggle("is-scrolled", isScrolled);
+      lastScrolled = isScrolled;
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // ---------- Scroll reveal ----------
+  var revealItems = document.querySelectorAll(
+    ".section-head, .code-card, .table-card, .hint, .panel, .tool, tbody tr"
+  );
+
+  if ("IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+
+    Array.prototype.forEach.call(revealItems, function (el) {
+      var siblings = el.parentNode ? el.parentNode.children : [];
+      var index = Array.prototype.indexOf.call(siblings, el);
+      if (el.tagName === "TR" || el.classList.contains("tool")) {
+        el.style.setProperty("--d", Math.min(Math.max(index, 0), 8) * 45 + "ms");
+      }
+      observer.observe(el);
+    });
+  } else {
+    Array.prototype.forEach.call(revealItems, function (el) {
+      el.classList.add("is-in");
+    });
+  }
+
+  // Safety: if the observer never fires, reveal anything already on screen.
+  setTimeout(function () {
+    Array.prototype.forEach.call(revealItems, function (el) {
+      if (el.classList.contains("is-in")) return;
+      var rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        el.classList.add("is-in");
+      }
+    });
+  }, 1800);
+
+  // ---------- Copy button ----------
+  var copyBtn = document.getElementById("copyInstall");
+  var copyLabel = document.getElementById("copyInstallLabel");
+  var commands = document.getElementById("installCommands");
+  var resetTimer = null;
+
+  function fallbackCopy(text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.top = "-1000px";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  function markCopied(ok) {
+    copyBtn.dataset.copied = ok ? "true" : "false";
+    copyLabel.textContent = ok ? "Copied" : "Copy failed";
+    if (resetTimer) clearTimeout(resetTimer);
+    resetTimer = setTimeout(function () {
+      copyBtn.dataset.copied = "false";
+      copyLabel.textContent = "Copy";
+    }, 2000);
+  }
+
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      var settled = false;
+      function finish(ok) {
+        if (settled) return;
+        settled = true;
+        resolve(ok);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(function () { finish(true); })
+          .catch(function () { finish(fallbackCopy(text)); });
+        // Some browsers leave the promise pending without a paste prompt.
+        setTimeout(function () {
+          if (!settled) finish(fallbackCopy(text));
+        }, 700);
+      } else {
+        finish(fallbackCopy(text));
+      }
+    });
+  }
+
+  copyBtn.addEventListener("click", function () {
+    var text = commands.innerText.replace(/\r/g, "").replace(/\n+$/, "");
+    copyText(text).then(markCopied);
+  });
+})();
+</script>
+</body>
+</html>
