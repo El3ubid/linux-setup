@@ -8,7 +8,7 @@ If you would rather start with a familiar desktop, pick a beginner-friendly KDE 
 
 My other recommendations, in order:
 
-- [**Fedora Workstation**](https://fedoraproject.org/workstation/) — my second recommendation: clean GNOME, current packages, sensible defaults.
+- [**Fedora KDE Plasma**](https://fedoraproject.org/kde/) — my second recommendation: clean KDE desktop, current packages, sensible defaults.
 - [**Bazzite**](https://bazzite.gg/) — if you want an immutable one: atomic updates and a locked-down base, gaming-ready out of the box.
 - [**Linux Mint**](https://linuxmint.com/) and [**Zorin OS**](https://zorin.com/os/) — the beginner-friendly pair: familiar desktops, nothing to learn before you can just use them.
 - [**NixOS**](https://nixos.org/) — if you want a challenge :)
