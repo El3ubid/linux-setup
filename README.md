@@ -19,7 +19,7 @@ Download the ISO only from the official [CachyOS download page](https://cachyos.
 
 Making a bootable USB: use [Rufus](https://rufus.ie/en/), [Balena Etcher](https://etcher.io/) or [Ventoy](https://www.ventoy.net/en/index.html), following the guide on the tool's website if you are new to it.
 
-Boot from the live USB and install with **no desktop environment** on a **separate SSD** — not the same SSD or partition as Windows, so Windows stays untouched.
+Boot from the live USB and install with **no desktop environment** on a **separate SSD** — not the same SSD or partition as another OS, so it stays untouched.
 
 ## Install paru first
 
